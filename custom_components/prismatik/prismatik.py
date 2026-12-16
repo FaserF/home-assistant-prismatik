@@ -142,11 +142,8 @@ class PrismatikClient:
         if self._tcpwriter is None and (await self._connect()) is False:
             raise OSError("Could not connect to Prismatik server")
 
-        log_buffer = buffer.strip()
-        if log_buffer.startswith(PrismatikAPI.CMD_APIKEY.value):
-            log_buffer = f"{PrismatikAPI.CMD_APIKEY.value}:********"
-
-        _LOGGER.debug("SENDING: [%s]", log_buffer)
+        cmd_name = buffer.strip().split(":", 1)[0]
+        _LOGGER.debug("SENDING command: [%s]", cmd_name)
         try:
             if self._tcpwriter is None or self._tcpreader is None:
                 raise OSError("Connection closed")
