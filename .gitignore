@@ -6,3 +6,5 @@ __pycache__
 .ruff_cache/
 .venv/
 *.pyc
+node_modules/
+frontend/node_modules/
